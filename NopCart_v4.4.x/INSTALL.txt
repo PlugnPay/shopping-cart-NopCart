@@ -1,0 +1,57 @@
+====================================================
+PlugnPay Smart Screens v2 Module
+Payment configuration for NopCart v4.4.0+
+====================================================
+
+***** IMPORTANT NOTES *****
+This module is provided "AS IS". Limited technical support assistance
+will be given to help diagnose/address problems with this module.
+
+This package provides a PlugnPay-configured nopcart.js that posts
+customers to PlugnPay hosted Smart Screens v2
+(https://pay1.plugnpay.com/pay/). NopCart does not collect
+sensitive payment data at checkout.
+
+Authorization is auth-only (pb_post_auth=no). Capture, void, and
+refund are performed in PlugnPay Merchant Admin.
+
+Compatible with NopCart v4.4.0 and newer.
+***************************
+
+To Install:
+
+1. Download nopcart_4.4_ss2_module.zip from this folder
+   (or use the src/ tree in this repository).
+
+2. Edit nopcart.js and update:
+     - "Options for Everyone" (tax, shipping display, etc.)
+     - "PnP Gateway Settings/Options":
+         PaymentPublisherName  = your PlugnPay username
+         PaymentPublisherEmail = confirmation email address
+         PaymentCardsAllowed   = e.g. Visa,Mastercard
+         PaymentCurrency       = USD (uppercase)
+         PaymentShipinfo       = yes or no
+         PaymentSuccessLink    = optional thank-you page URL
+
+   You should NOT need to change "Options for Programmers"
+   (already set for Smart Screens v2 field names).
+
+   DO NOT change PaymentPostAuth (must remain "no") or the checkout
+   form ACTION URL (must remain https://pay1.plugnpay.com/pay/).
+
+3. Upload the modified nopcart.js over the existing file in your
+   NopCart install directory. Optional: upload language-*.js packs
+   if you use them. Set nopcart.js permissions to chmod 644.
+
+4. Add the sample checkout HTML form from the comments near the top
+   of nopcart.js to your checkout page. It should POST to:
+     https://pay1.plugnpay.com/pay/
+   and call CheckoutCart() so cart line items are sent to PlugnPay.
+
+See the package overview:
+  NopCart_v4.4.x/README.md
+
+Source (development):
+  src/nopcart.js
+  src/README.txt
+  src/language-*.js
